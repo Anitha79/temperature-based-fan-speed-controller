@@ -1,0 +1,26 @@
+#include <REGX51.H>
+
+void delay(unsigned int time) {
+    unsigned int i, j;
+    for(i=0;i<time;i++)
+        for(j=0;j<1275;j++);
+}
+
+void main() {
+    unsigned char temp = 0;
+
+    while(1) {
+        // Simulated temperature values, replace with ADC read if you use ADC0804
+        for(temp=20; temp<=60; temp+=10) {
+            if(temp < 30) {
+                P2_0 = 0; // Fan off
+            } else if(temp < 40) {
+                P2_0 = 1; delay(10); P2_0 = 0; delay(30); // slow PWM
+            } else if(temp < 50) {
+                P2_0 = 1; delay(20); P2_0 = 0; delay(20); // medium
+            } else {
+                P2_0 = 1; delay(30); P2_0 = 0; delay(10); // fast
+            }
+        }
+    }
+}
